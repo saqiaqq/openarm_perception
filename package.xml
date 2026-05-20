@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>openarm_perception</name>
+  <version>0.1.0</version>
+  <description>
+    3D head-camera perception for OpenArm: point-cloud preprocessing, object /
+    place-region recognition and 6-DoF pose estimation in the robot base
+    frame. Currently provides a configurable stub implementing PRD task 7's
+    DetectGraspPose contract; replace `point_cloud_pipeline.py` with the real
+    PCL/ICP code when the camera is calibrated and online.
+  </description>
+  <maintainer email="user@example.com">User</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>openarm_skills</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

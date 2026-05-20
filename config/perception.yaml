@@ -1,0 +1,39 @@
+openarm_perception:
+  ros__parameters:
+    frame_id: "base_link"
+
+    # Workspace check (must match openarm_skills/config/skills.yaml)
+    workspace_radius_m: 1.20
+    min_z_m: -0.10
+    max_z_m: 1.50
+
+    # ------------------------------------------------------------------
+    # Stubbed object templates.  The real perception pipeline replaces
+    # these with point-cloud / ICP results.  Each target supplies a
+    # 6-DoF pose for `grasp` (where the gripper closes) and `place`
+    # (where the object should be released).
+    # xyz in metres, rpy in radians, frame must be `base_link`.
+    # ------------------------------------------------------------------
+    targets:
+      cup:
+        grasp:
+          xyz: [0.42, 0.10, 0.20]
+          rpy: [0.0, 1.5708, 0.0]   # gripper pointing down
+          confidence: 0.90
+          frame: "base_link"
+        place:
+          xyz: [0.30, -0.20, 0.20]
+          rpy: [0.0, 1.5708, 0.0]
+          confidence: 0.88
+          frame: "base_link"
+      box:
+        grasp:
+          xyz: [0.45, 0.05, 0.18]
+          rpy: [0.0, 1.5708, 0.0]
+          confidence: 0.85
+          frame: "base_link"
+        place:
+          xyz: [0.35, -0.25, 0.18]
+          rpy: [0.0, 1.5708, 0.0]
+          confidence: 0.85
+          frame: "base_link"
